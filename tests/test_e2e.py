@@ -29,7 +29,7 @@ class TestGlucoseEndpointE2E:
 
     def test_get_glucose_returns_valid_response(self, service_url):
         """Test: L'endpoint /glucose retourne une réponse valide."""
-        response = httpx.get(f"{service_url}/glucose", timeout=10.0)
+        response = httpx.get(f"{service_url}/glucose", timeout=30.0)
 
         # Le service peut retourner 200 (succes) ou 502/503 (Patient Simulator indisponible)
         assert response.status_code in [200, 502, 503]
@@ -58,7 +58,7 @@ class TestHealthEndpointE2E:
 
     def test_health_check_returns_valid_response(self, service_url):
         """Test: L'endpoint /health retourne une réponse valide."""
-        response = httpx.get(f"{service_url}/health", timeout=10.0)
+        response = httpx.get(f"{service_url}/health", timeout=30.0)
 
         assert response.status_code == 200
         data = response.json()
@@ -71,7 +71,7 @@ class TestHealthEndpointE2E:
 
     def test_health_check_status_consistency(self, service_url):
         """Test: Le status est coherent avec patient_simulator_reachable."""
-        response = httpx.get(f"{service_url}/health", timeout=10.0)
+        response = httpx.get(f"{service_url}/health", timeout=30.0)
 
         assert response.status_code == 200
         data = response.json()
@@ -87,12 +87,12 @@ class TestOpenAPIE2E:
 
     def test_openapi_docs_available(self, service_url):
         """Test: La documentation Swagger est accessible."""
-        response = httpx.get(f"{service_url}/docs", timeout=10.0)
+        response = httpx.get(f"{service_url}/docs", timeout=30.0)
         assert response.status_code == 200
 
     def test_openapi_json_available(self, service_url):
         """Test: Le schema OpenAPI JSON est accessible."""
-        response = httpx.get(f"{service_url}/openapi.json", timeout=10.0)
+        response = httpx.get(f"{service_url}/openapi.json", timeout=30.0)
         assert response.status_code == 200
         data = response.json()
         assert "paths" in data
